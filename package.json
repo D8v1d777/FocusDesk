@@ -1,0 +1,52 @@
+{
+  "name": "focusdesk",
+  "version": "1.0.0",
+  "description": "A focused desktop productivity workspace built with Electron, React, TypeScript, and SQLite.",
+  "main": "electron/main.ts",
+  "scripts": {
+    "dev": "concurrently \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "tsc -b && vite build",
+    "dist": "npm run build && electron-builder",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "typescript",
+    "sqlite",
+    "productivity",
+    "pomodoro",
+    "timetable",
+    "tasks",
+    "calendar",
+    "focus",
+    "windows",
+    "dnd"
+  ],
+  "author": "FocusDesk Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.0.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "eslint": "^8.0.0",
+    "playwright": "^1.40.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0",
+    "wait-on": "^7.0.0"
+  },
+  "dependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
+}
