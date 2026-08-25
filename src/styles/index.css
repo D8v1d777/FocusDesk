@@ -1,13 +1,25 @@
-.App {
-  text-align: center;
+@import './variables.css';
+@import './themes/dark.css';
+@import './themes/light.css';
+@import './themes/ambi.css';
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-header {
-  background-color: #282c34;
-  padding: 20px;
-  color: white;
+body {
+  margin: 0;
+  font-family: var(--fd-font-sans);
+  background-color: var(--fd-bg-primary);
+  color: var(--fd-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.App-header h1 {
-  font-size: 1.5em;
+#root {
+  min-height: 100vh;
+  background-color: var(--fd-bg-primary);
 }
