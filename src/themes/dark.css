@@ -1,0 +1,12 @@
+:root {
+  /* Override for dark theme - base values already set */
+  --fd-bg-primary: #000000;
+  --fd-bg-secondary: #111111;
+  --fd-surface: #1a1a1a;
+  --fd-surface-elevated: #212121;
+  --fd-surface-hover: #2a2a2a;
+  --fd-border: #333333;
+  --fd-text-primary: #ffffff;
+  --fd-text-secondary: #b3b3b3;
+  --fd-text-muted: #808080;
+}

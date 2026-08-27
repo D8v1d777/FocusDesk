@@ -1,9 +1,170 @@
-@import './variables.css';
-@import './themes/dark.css';
-@import './themes/light.css';
-@import './themes/ambi.css';
+/* FocusDesk Design Tokens
+ * Semantic design system using CSS custom properties.
+ * Dark (default) tokens defined in :root, light overrides in [data-theme="light"]
+ */
 
-/* Base styles */
+:root {
+  /* === Color Tokens === */
+  --fd-bg-primary: #0B0B0B;
+  --fd-bg-secondary: #111111;
+  --fd-bg-tertiary: #171717;
+  --fd-bg-elevated: #1C1C1C;
+
+  --fd-border-subtle: #1E1E1E;
+  --fd-border-default: #2A2A2A;
+  --fd-border-strong: #404040;
+
+  --fd-text-primary: #F5F5F5;
+  --fd-text-secondary: #A3A3A3;
+  --fd-text-muted: #737373;
+  --fd-text-disabled: #525252;
+
+  --fd-text-link: #6B8AFF;
+  --fd-text-link-hover: #8BA5FF;
+
+  --fd-accent-default: #8B5CF6;
+  --fd-accent-hover: #A78BFA;
+  --fd-accent-subtle: rgba(139, 92, 246, 0.15);
+
+  --fd-category-study: #3B82F6;
+  --fd-category-work: #8B5CF6;
+  --fd-category-health: #10B981;
+  --fd-category-personal: #F59E0B;
+
+  --fd-status-success: #10B981;
+  --fd-status-warning: #F59E0B;
+  --fd-status-error: #EF4444;
+  --fd-status-info: #3B82F6;
+
+  /* === Glass & Transparency === */
+  --fd-glass-bg: rgba(17, 17, 17, 0.75);
+  --fd-glass-border: rgba(255, 255, 255, 0.08);
+  --fd-glass-blur: blur(20px);
+  --fd-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* === Typography === */
+  --fd-font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fd-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  --fd-text-xs: 0.75rem;
+  --fd-text-sm: 0.875rem;
+  --fd-text-base: 1rem;
+  --fd-text-lg: 1.125rem;
+  --fd-text-xl: 1.25rem;
+  --fd-text-2xl: 1.5rem;
+  --fd-text-3xl: 1.875rem;
+  --fd-text-4xl: 2.25rem;
+
+  --fd-font-normal: 400;
+  --fd-font-medium: 500;
+  --fd-font-semibold: 600;
+  --fd-font-bold: 700;
+
+  --fd-leading-tight: 1.25;
+  --fd-leading-normal: 1.5;
+  --fd-leading-relaxed: 1.625;
+
+  /* === Spacing === */
+  --fd-space-1: 0.25rem;
+  --fd-space-2: 0.5rem;
+  --fd-space-3: 0.75rem;
+  --fd-space-4: 1rem;
+  --fd-space-5: 1.25rem;
+  --fd-space-6: 1.5rem;
+  --fd-space-8: 2rem;
+  --fd-space-10: 2.5rem;
+  --fd-space-12: 3rem;
+  --fd-space-16: 4rem;
+
+  /* === Border Radius === */
+  --fd-radius-sm: 4px;
+  --fd-radius-md: 6px;
+  --fd-radius-lg: 8px;
+  --fd-radius-xl: 12px;
+  --fd-radius-full: 9999px;
+
+  /* === Shadows === */
+  --fd-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --fd-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --fd-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+  --fd-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+
+  /* === Transitions === */
+  --fd-transition-fast: 150ms ease;
+  --fd-transition-normal: 200ms ease;
+  --fd-transition-slow: 300ms ease;
+
+  /* === Z-Index === */
+  --fd-z-base: 0;
+  --fd-z-dropdown: 100;
+  --fd-z-sticky: 200;
+  --fd-z-modal-backdrop: 300;
+  --fd-z-modal: 400;
+  --fd-z-toast: 500;
+
+  /* === Layout === */
+  --fd-sidebar-width: 240px;
+  --fd-sidebar-collapsed-width: 64px;
+  --fd-header-height: 48px;
+  --fd-footer-height: 40px;
+}
+
+/* === Light Theme Overrides === */
+[data-theme="light"] {
+  --fd-bg-primary: #FFFFFF;
+  --fd-bg-secondary: #F8F9FA;
+  --fd-bg-tertiary: #FFFFFF;
+  --fd-bg-elevated: #F0F0F0;
+
+  --fd-border-subtle: #E9ECEF;
+  --fd-border-default: #DEE2E6;
+  --fd-border-strong: #ADB5BD;
+
+  --fd-text-primary: #212529;
+  --fd-text-secondary: #6C757D;
+  --fd-text-muted: #ADB5BD;
+  --fd-text-disabled: #CED4DA;
+
+  --fd-text-link: #4C73E0;
+  --fd-text-link-hover: #6B9BFF;
+
+  --fd-accent-default: #6B8AFF;
+  --fd-accent-hover: #8BA5FF;
+  --fd-accent-subtle: rgba(107, 138, 255, 0.15);
+
+  --fd-glass-bg: rgba(255, 255, 255, 0.8);
+  --fd-glass-border: rgba(0, 0, 0, 0.1);
+}
+
+/* === AMBI Theme Overrides === */
+/* Placeholder - waiting on client-supplied visual reference */
+[data-theme="ambi"] {
+  --fd-bg-primary: #1A1410;
+  --fd-bg-secondary: #241C15;
+  --fd-bg-tertiary: #2D2218;
+  --fd-bg-elevated: #38281C;
+
+  --fd-border-subtle: #3A2C20;
+  --fd-border-default: #4A3828;
+  --fd-border-strong: #6B5840;
+
+  --fd-text-primary: #F5E6D3;
+  --fd-text-secondary: #C4A882;
+  --fd-text-muted: #A08868;
+  --fd-text-disabled: #705840;
+
+  --fd-text-link: #F0A860;
+  --fd-text-link-hover: #F8C890;
+
+  --fd-accent-default: #D4A574;
+  --fd-accent-hover: #E0B890;
+  --fd-accent-subtle: rgba(212, 165, 116, 0.15);
+
+  --fd-glass-bg: rgba(36, 28, 21, 0.8);
+  --fd-glass-border: rgba(245, 230, 211, 0.1);
+}
+
+/* === Base styles === */
 * {
   margin: 0;
   padding: 0;
@@ -22,4 +183,32 @@ body {
 #root {
   min-height: 100vh;
   background-color: var(--fd-bg-primary);
+}
+
+/* === Glass/Translucent Surface === */
+.fd-glass {
+  background: var(--fd-glass-bg);
+  border: 1px solid var(--fd-glass-border);
+  backdrop-filter: var(--fd-glass-blur);
+  -webkit-backdrop-filter: var(--fd-glass-blur);
+  box-shadow: var(--fd-glass-shadow);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fd-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fd-border-default);
+  border-radius: var(--fd-radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fd-border-strong);
 }

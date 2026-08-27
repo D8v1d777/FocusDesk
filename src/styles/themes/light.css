@@ -1,0 +1,32 @@
+/* Light Theme Overrides
+ * Light theme overrides the default (dark) tokens.
+ */
+[data-theme="light"] {
+  /* Background - inverted */
+  --fd-bg-primary: #FFFFFF;
+  --fd-bg-secondary: #F8F9FA;
+  --fd-bg-tertiary: #FFFFFF;
+  --fd-bg-elevated: #F0F0F0;
+
+  /* Border - lighter */
+  --fd-border-subtle: #E9ECEF;
+  --fd-border-default: #DEE2E6;
+  --fd-border-strong: #ADB5BD;
+
+  /* Text - inverted */
+  --fd-text-primary: #212529;
+  --fd-text-secondary: #6C757D;
+  --fd-text-muted: #ADB5BD;
+  --fd-text-disabled: #CED4DA;
+
+  /* Glass - light version */
+  --fd-glass-bg: rgba(255, 255, 255, 0.8);
+  --fd-glass-border: rgba(0, 0, 0, 0.1);
+  --fd-glass-blur: blur(20px);
+}
+
+/* Ensure glass effects work properly in light theme */
+[data-theme="light"] * {
+  --webkit-backdrop-filter: var(--fd-glass-blur);
+  backdrop-filter: var(--fd-glass-blur);
+}

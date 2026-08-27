@@ -1,5 +1,7 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { join } from 'path';
+import { initSqlJsInstance, createDatabaseService } from './database';
+import { validateCredentials, isSessionActive, logout } from './auth';
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
@@ -24,7 +26,21 @@ function createWindow() {
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  // Initialize sql.js WASM module first
+  await initSqlJsInstance();
+  
+  // Create database service and apply migrations
+  const dbService = createDatabaseService(app);
+  try {
+    dbService.applyMigrations();
+    console.log('Database initialized and migrations applied at:', dbService.getPath());
+  } catch (error) {
+    console.error('Failed to initialize database:', error);
+    app.quit();
+    return;
+  }
+
   createWindow();
 
   app.on('activate', () => {
@@ -45,3 +61,17 @@ app.on('window-all-closed', () => {
 
 // Handle IPC messages
 ipcMain.handle('ping', () => 'pong');
+
+// Auth IPC Handlers
+ipcMain.handle('auth:login', (_, { username, password }) => {
+  return validateCredentials(username, password);
+});
+
+ipcMain.handle('auth:check', () => {
+  return isSessionActive();
+});
+
+ipcMain.handle('auth:logout', () => {
+  logout();
+  return true;
+});

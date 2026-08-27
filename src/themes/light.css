@@ -1,0 +1,20 @@
+::root {
+  /* Light theme overrides */
+  --fd-bg-primary: #ffffff;
+  --fd-bg-secondary: #f8f9fa;
+  --fd-surface: #ffffff;
+  --fd-surface-elevated: #f8f9fa;
+  --fd-surface-hover: #f1f3f5;
+  --fd-border: #e1e4e8;
+  --fd-text-primary: #1a1a1a;
+  --fd-text-secondary: #5f6368;
+  --fd-text-muted: #80868b;
+  --fd-accent: #1a73e8;
+  --fd-success: #34c759;
+  --fd-warning: #f9ab00;
+  --fd-danger: #ea4335;
+
+  /* Glass effect for light theme */
+  --fd-glass-bg: rgba(255, 255, 255, 0.8);
+  --fd-glass-border: rgba(0, 0, 0, 0.1);
+}

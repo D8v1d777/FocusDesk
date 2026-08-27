@@ -1,0 +1,20 @@
+::root {
+  /* AMBI theme overrides */
+  --fd-bg-primary: #8b5cf6; /* Violet */
+  --fd-bg-secondary: #7c3aed;
+  --fd-surface: rgba(139, 92, 246, 0.1);
+  --fd-surface-elevated: rgba(139, 92, 246, 0.15);
+  --fd-surface-hover: rgba(139, 92, 246, 0.2);
+  --fd-border: rgba(139, 92, 246, 0.3);
+  --fd-text-primary: #ffffff;
+  --fd-text-secondary: #e0e7ff;
+  --fd-text-muted: #c7d2fe;
+  --fd-accent: #a5b4fc;
+  --fd-success: #4ade80;
+  --fd-warning: #fbbf24;
+  --fd-danger: #f87171;
+
+  /* Glass effect for AMBI theme */
+  --fd-glass-bg: rgba(255, 255, 255, 0.1);
+  --fd-glass-border: rgba(139, 92, 246, 0.2);
+}

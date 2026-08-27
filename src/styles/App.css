@@ -1,0 +1,91 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--fd-bg-primary);
+  color: var(--fd-text-primary);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: var(--fd-space-4) var(--fd-space-6);
+  background: var(--fd-bg-elevated);
+  border-bottom: 1px solid var(--fd-border-subtle);
+  box-shadow: var(--fd-shadow-sm);
+  z-index: 10;
+}
+
+.logo-icon-small {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--fd-accent-default), var(--fd-category-study));
+  border-radius: var(--fd-radius-sm);
+  margin-right: var(--fd-space-4);
+  box-shadow: 0 0 10px var(--fd-accent-subtle);
+}
+
+.app-header h1 {
+  font-size: var(--fd-text-xl);
+  font-weight: var(--fd-font-bold);
+  flex-grow: 1;
+  background: linear-gradient(to right, #ffffff, #a3a3a3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logout-button {
+  background: var(--fd-bg-tertiary);
+  border: 1px solid var(--fd-border-subtle);
+  color: var(--fd-text-primary);
+  padding: var(--fd-space-2) var(--fd-space-4);
+  border-radius: var(--fd-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: var(--fd-font-medium);
+}
+
+.logout-button:hover {
+  background: var(--fd-border-strong);
+}
+
+.app-main {
+  flex-grow: 1;
+  padding: var(--fd-space-8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #0B0B0B, #111111, #0B0B0B);
+  background-size: 200% 200%;
+  animation: gradient-bg-app 15s ease infinite;
+}
+
+@keyframes gradient-bg-app {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dashboard-placeholder {
+  text-align: center;
+  padding: var(--fd-space-10);
+  background: rgba(28, 28, 28, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--fd-radius-xl);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.dashboard-placeholder h2 {
+  font-size: var(--fd-text-2xl);
+  color: var(--fd-text-primary);
+  margin-bottom: var(--fd-space-2);
+}
+
+.dashboard-placeholder p {
+  color: var(--fd-text-muted);
+  font-size: var(--fd-text-base);
+}

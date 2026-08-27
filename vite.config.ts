@@ -1,10 +1,9 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  // plugins: [react()], // removed
   root: 'src',
   base: './',
   build: {
@@ -22,6 +21,9 @@ export default defineConfig({
     hmr: {
       overlay: false,
     },
+  },
+  esbuild: {
+    jsx: 'automatic' // or 'classic' for React 17
   },
   define: {
     'process.env.NODE_DEBUG': false,
