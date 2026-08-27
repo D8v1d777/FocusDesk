@@ -10,10 +10,16 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>(() => {
+    const storedTheme = window.localStorage.getItem('focusdesk.theme');
+    return storedTheme === 'dark' || storedTheme === 'light' || storedTheme === 'ambi'
+      ? storedTheme
+      : 'light';
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem('focusdesk.theme', theme);
   }, [theme]);
 
   return (

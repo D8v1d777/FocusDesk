@@ -5,12 +5,12 @@ directories:
   buildResources: assets
 files:
   - dist/**
-  - electron/dist/**
-  - node_modules/**
+  - dist-electron/**
+  - node_modules/*
   - package.json
 win:
   target:
-    - target: nsid
+    - target: nsis
       arch: [
         x64
       ]

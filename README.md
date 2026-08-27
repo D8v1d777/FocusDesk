@@ -4,6 +4,12 @@ A focused desktop productivity workspace built with Electron, React, TypeScript,
 
 FocusDesk combines a weekly timetable, recurring tasks, Pomodoro sessions, calendar planning, Windows focus controls, analytics, notes/journal, and personalization into one desktop application.
 
+Current implementation baseline (2026-08-27)
+
+The verified foundation includes the Electron preload authentication bridge, SQLite migration runner, routed application shell, light reference dashboard styling, and persisted Dark/Light/AMBI theme selection. The supplied `Fc.webp` reference is used for the current light dashboard direction; it is not bundled as an application background.
+
+Feature areas listed below remain roadmap targets until their renderer flow, privileged boundary, persistence, and tests are complete.
+
 Design Language & Theme System
 
 FocusDesk uses one visual architecture with three first-class themes. The application must never maintain three separately hard-coded component designs. Every visual difference flows through semantic design tokens.
@@ -110,6 +116,8 @@ Dashboard + charts + modals + calendar + focus UI
 Theme selection must persist locally and apply before the main UI visibly renders to avoid a flash of the wrong theme.
 
 Feature Set
+
+The current working feature slice is the reference-styled timetable, recurring tasks with interval/end-date rules, Pomodoro sessions, calendar events with reminders, notes/journal, live analytics, and persisted personalization. Native Windows blocking and cloud synchronization remain capability-gated roadmap work and are not represented as finished here.
 
 Timetable
 

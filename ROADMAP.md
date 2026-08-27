@@ -8,6 +8,8 @@ Platform: Windows desktop first, delivered as an Electron application.
 
 Core idea: A personal productivity command center combining timetable planning, recurring tasks, Pomodoro focus sessions, calendar, Windows distraction control, analytics, notes/journal, and personalization.
 
+Current verified baseline (2026-08-27): Electron/React shell, typed authentication bridge, SQLite migration foundation, routed dashboard, and persisted three-theme selection. The current light dashboard follows the supplied `Fc.webp` visual reference. The remaining phases below are still implementation targets.
+
 Visual direction: Three-theme system with shared application geometry and transparent/glass background behavior:
 
 Dark — Claude × GitHub-inspired monochrome dark workspace.

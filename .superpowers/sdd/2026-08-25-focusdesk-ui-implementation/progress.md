@@ -1,1 +1,0 @@
-# SDD ledger — plan: docs/superpowers/plans/2026-08-25-focusdesk-ui-implementation.md

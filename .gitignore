@@ -1,27 +1,56 @@
+# Dependencies
 node_modules
+
+# Build output
 dist
 dist-electron
 release
+build
+*.tsbuildinfo
+
+# Databases
 *.db
 *.sqlite
 *.sqlite3
+*.db-journal
+
+# Environment
 .env
 .env.local
+.env.development
+.env.production
+
+# Logs
 *.log
+
+# OS / editor
 .DS_Store
+.DM_Store
 Thumbs.db
+.idea
 .vscode/*
 !.vscode/settings.json
-.idea
 *.swp
 *.swo
-.DM_Store
-.cache
-build
-*.tsbuildinfo
-vite*.out
-test2.txt
+
+# Agent / planning residue
+.claude/
+CLAUDE.md
+claude.md
+CLAUDE.json
+claude.json
+superpowers/
+plans/
+docs/superpowers/
+.superpowers/
+*.out
 REPORT.txt
+test2.txt
 test-electron.js
 test-css-variables.sh
-superpowers
+
+# Scratch
+*.bak
+*.tmp
+*.orig
+*.old
